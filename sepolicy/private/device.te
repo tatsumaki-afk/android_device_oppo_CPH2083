@@ -1,0 +1,6 @@
+type silead_fp_device, dev_type;
+type mtk_hal_fingerprint, domain;
+type mtk_hal_audio, domain;
+type mtk_hal_wifi, domain;
+type nvram_data_file, file_type, data_file_type;
+type nvdata_file, file_type, data_file_type;

@@ -1,0 +1,5 @@
+# Wi-Fi Hotspot Tethering (ap0 <-> ccmni0 / dnsmasq / iptables)
+allow netd self:capability { net_admin net_raw sys_module };
+allow netd proc_net:file { read write open getattr };
+allow dnsmasq netd:fd use;
+allow dnsmasq netd:fifo_file { read write };

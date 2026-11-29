@@ -1,0 +1,13 @@
+ro.product.brand=OPPO
+ro.product.manufacturer=OPPO
+ro.product.model=CPH2083
+ro.product.name=CPH2083
+ro.product.device=CPH2083
+ro.build.product=CPH2083
+ro.build.fingerprint=OPPO/CPH2083/OP4BFB:9/PPR1.180610.011/1572000930:user/release-keys
+ro.bootimage.build.fingerprint=OPPO/CPH2083/OP4BFB:9/PPR1.180610.011/1572000930:user/release-keys
+ro.build.type=user
+ro.build.tags=release-keys
+ro.debuggable=0
+ro.secure=1
+ro.adb.secure=1

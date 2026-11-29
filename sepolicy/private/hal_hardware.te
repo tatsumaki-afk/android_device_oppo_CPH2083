@@ -1,0 +1,19 @@
+
+# Modem / RIL / Dual SIM / VoLTE / NVRAM
+allow rild self:capability { net_admin net_raw setuid setgid };
+allow rild nvram_data_file:dir { read write open add_name remove_name search };
+allow rild nvram_data_file:file { read write open create getattr setattr unlink };
+allow rild nvdata_file:dir { read write open add_name remove_name search };
+allow rild nvdata_file:file { read write open create getattr setattr unlink };
+
+# Thermal, Battery Fuelgauge, Vibrator & Power HAL
+allow hal_thermal_default sysfs_thermal:file { read write open getattr };
+allow hal_health_default sysfs_batteryinfo:file { read write open getattr };
+allow hal_vibrator_default sysfs_vibrator:file { read write open getattr };
+allow hal_power_default sysfs_devices_system_cpu:file { read write open getattr };
+
+# Media OMX, DRM, Keymaster & Gatekeeper (Trustonic TEE)
+allow mediacodec tee_device:chr_file { read write open ioctl };
+allow hal_drm_default tee_device:chr_file { read write open ioctl };
+allow hal_keymaster_default tee_device:chr_file { read write open ioctl };
+allow hal_gatekeeper_default tee_device:chr_file { read write open ioctl };
