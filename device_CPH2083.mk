@@ -49,3 +49,11 @@ PRODUCT_PACKAGES += \
     hostapd \
     wpa_supplicant \
     vndservicemanager
+
+# Rootdir Init Scripts & fstab
+PRODUCT_PACKAGES += \
+    fstab.mt6765 \
+    init.rc \
+    init.cph2083.rc \
+    init.usb.rc \
+    init.zygote64_32.rc

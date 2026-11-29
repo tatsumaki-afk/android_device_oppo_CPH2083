@@ -27,12 +27,14 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 
-# Kernel Source & Defconfig Reference
+# Kernel & Prebuilt DTBO (Uncomment TARGET_KERNEL_SOURCE/CONFIG after attaching 4.9.117 source)
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_SOURCE := kernel/oppo/mt6765
-TARGET_KERNEL_CONFIG := cph2083_defconfig
+# TARGET_KERNEL_SOURCE := kernel/oppo/mt6765
+# TARGET_KERNEL_CONFIG := cph2083_defconfig
 TARGET_PREBUILT_KERNEL := kernel/oppo/mt6765/extracted/out/kernel
+BOARD_PREBUILT_DTBOIMAGE := device/oppo/CPH2083/prebuilt/dtbo.img
+BOARD_INCLUDE_RECOVERY_DTBO := true
 
 # Display (720x1520 HD+)
 TARGET_SCREEN_DENSITY := 320
