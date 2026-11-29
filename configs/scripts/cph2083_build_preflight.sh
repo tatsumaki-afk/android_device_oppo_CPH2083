@@ -19,11 +19,13 @@ if [ -f "$REPO_ROOT/cph2083.prop" ] && [ -f "$REPO_ROOT/vendor.prop" ]; then
   fi
 fi
 
-# 2. Cek definisi modul rootdir di rootdir/Android.mk
+# 2. Cek definisi modul rootdir di rootdir/Android.mk (termasuk loop init*.rc)
 if [ -f "$REPO_ROOT/rootdir/Android.mk" ]; then
   for mod in fstab.mt6765 init.rc init.cph2083.rc init.usb.rc init.zygote64_32.rc; do
     if grep -qE "LOCAL_MODULE[[:space:]]*:=[[:space:]]*${mod}([[:space:]]|$)" "$REPO_ROOT/rootdir/Android.mk"; then
       echo "[+] Modul rootdir terdefinisi: $mod"
+    elif [[ "$mod" == init*.rc ]] && grep -q "init\*\.rc" "$REPO_ROOT/rootdir/Android.mk" && [ -f "$REPO_ROOT/rootdir/$mod" ]; then
+      echo "[+] Modul rootdir terdefinisi via init*.rc: $mod"
     else
       echo "[!] Modul rootdir tidak ditemukan di rootdir/Android.mk: $mod"
       ERR=$((ERR + 1))
