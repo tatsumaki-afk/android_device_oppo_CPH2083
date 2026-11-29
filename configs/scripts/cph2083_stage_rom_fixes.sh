@@ -34,4 +34,10 @@ if [ -n "${FP_SO:-}" ]; then
   echo "[*] Terdeteksi fingerprint HAL: $FP_SO"
 fi
 
+# 4. Sertakan boot_ksu.img ke payload ROM jika sudah tersedia
+if [ -f "$WORK_DIR/work/boot_ksu.img" ]; then
+  cp -a "$WORK_DIR/work/boot_ksu.img" "$STAGE_PAYLOAD/boot.img"
+  echo "[+] boot_ksu.img disertakan sebagai payload_files/boot.img"
+fi
+
 echo "[+] Payload perbaikan level ROM siap dikemas menjadi ZIP."
