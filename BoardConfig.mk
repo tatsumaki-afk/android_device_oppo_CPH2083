@@ -67,4 +67,6 @@ TARGET_USES_HWC2 := true
 # SELinux & VINTF
 DEVICE_MANIFEST_FILE := device/oppo/CPH2083/vintf/manifest.xml
 DEVICE_MATRIX_FILE := device/oppo/CPH2083/vintf/compatibility_matrix.xml
-BOARD_SEPOLICY_DIRS += device/oppo/CPH2083/sepolicy
+BOARD_SEPOLICY_DIRS += \
+    device/oppo/CPH2083/sepolicy/public \
+    device/oppo/CPH2083/sepolicy/private
