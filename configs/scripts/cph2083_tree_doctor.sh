@@ -36,6 +36,7 @@ check_path "$REPO_ROOT/vintf/manifest.xml" "vintf/manifest.xml"
 check_path "$REPO_ROOT/vintf/compatibility_matrix.xml" "vintf/compatibility_matrix.xml"
 check_path "$KERN_ROOT/arch/arm64/configs/cph2083_defconfig" "Kernel cph2083_defconfig"
 check_path "$KERN_ROOT/scripts/cph2083/attach_mt6765_source.sh" "Kernel attach_mt6765_source.sh"
+check_path "$KERN_ROOT/extracted/out/kernel" "Kernel extracted/out/kernel"
 
 echo "[*] Pemeriksaan properti bebas debug di cph2083.prop:"
 grep -E "^(ro\.debuggable|ro\.adb\.secure|ro\.build\.type|ro\.build\.tags)=" "$REPO_ROOT/cph2083.prop" || true
